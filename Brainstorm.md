@@ -47,9 +47,9 @@ A system task represents a module of functionality that runs atomically, in the 
 A human task represents a task whose functionality is driven by external events.A human task as an API that is used by external systems to report actions performed by human interventions.
 
 * Actions Allowed:
-    • Claim
-    • Postpone
-    • Submit
+    * Claim Task
+    * Postpone Task
+    * Submit Task
 
 ## Persistence
 
