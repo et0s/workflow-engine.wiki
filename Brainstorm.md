@@ -38,18 +38,20 @@ The event manager drives the whole application, it's the only central point of t
 
 ## Tasks
 
+All tasks, regardless of being Human or System Tasks, have the same life cycle. They are created by the engine in the 'created' state, and then can have the following actions:
+
+* Run Task: this will claim and mark the task status as 'running' and will return the task context data
+* Postpone Task: this will mark the task status as 'postponed', and will save the task context data
+* Complete Task: this will mark the task status as 'completed', and will save the task context data. The engine will then move the flow via the normal output route
+* Raise Exception: this will mark the task status as 'completed', and will save the task context data. The engine will then move the flow via the exception route
+
 ### System Task
 
-A system task represents a module of functionality that runs atomically, in the sense that it either runs successfully until the end or it needs to be restarted from the beginning. A system task is queued in the event manager and processed from start to end by a queue worker.
+A system task represents a module of functionality that runs atomically, in the sense that it either runs successfully until the end or it needs to be restarted from the beginning. After it is created, a message will be queued in the event manager by the engine, so that it is processed by the queue worked whenever possible.
 
 ### Human Task
 
-A human task represents a task whose functionality is driven by external events.A human task as an API that is used by external systems to report actions performed by human interventions.
-
-* Actions Allowed:
-    * Claim Task
-    * Postpone Task
-    * Submit Task
+A human task represents a task whose functionality is driven by external events. A human task will expose the allowed methods via a REST API, so that external systems can perform actions on the task
 
 ## Persistence
 
