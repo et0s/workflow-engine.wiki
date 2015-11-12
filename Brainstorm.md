@@ -40,10 +40,10 @@ The event manager drives the whole application, it's the only central point of t
 
 All tasks, regardless of being Human or System Tasks, have the same life cycle. They are created by the engine in the 'created' state, and then can have the following actions:
 
-* Run Task: this will claim and mark the task status as 'running' and will return the task context data
-* Postpone Task: this will mark the task status as 'postponed', and will save the task context data
-* Complete Task: this will mark the task status as 'completed', and will save the task context data. The engine will then move the flow via the normal output route
-* Raise Exception: this will mark the task status as 'completed', and will save the task context data. The engine will then move the flow via the exception route
+* __Run Task__: this will claim and mark the task status as 'running' and will return the task context data
+* __Postpone Task__: this will mark the task status as 'postponed', and will save the task context data
+* __Complete Task__: this will mark the task status as 'completed', and will save the task context data. The engine will then move the flow via the normal output route
+* __Raise Exception__: this will mark the task status as 'completed', and will save the task context data. The engine will then move the flow via the exception route
 
 ### System Task
 
